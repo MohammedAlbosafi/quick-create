@@ -8,24 +8,28 @@ Works offline. No account, no background server, no paid developer membership, a
 third-party code: only Apple frameworks (AppKit, SwiftUI, Carbon hot keys, CoreGraphics,
 UniformTypeIdentifiers, ServiceManagement).
 
-## Download
+## Install (one step)
 
-Grab `Quick-Create-<version>.zip` from the [Releases](../../releases) page, unzip it, and move
-**Quick Create.app** to your Applications folder. It runs on Apple Silicon and Intel Macs
-with macOS 14 (Sonoma) or later.
+Open **Terminal**, paste this, and press Return:
 
-**First launch:** this build isn't notarized by Apple (that requires a paid Apple Developer
-account), so macOS will say it can't verify the app. To open it anyway, once:
+```bash
+curl -fsSL https://raw.githubusercontent.com/MohammedAlbosafi/quick-create/main/scripts/web_install.sh | bash
+```
 
-1. Double-click **Quick Create.app** and click **Done** (or **OK**) on the warning.
-2. Open **System Settings › Privacy & Security**, scroll down, and click **Open Anyway** next to
-   the message about Quick Create. Confirm with your password or Touch ID.
+When macOS asks to let Quick Create control Finder, click **Allow**. That's it: open any
+Finder folder and press **⌃⌥N** (Control + Option + N).
 
-Or, in Terminal: `xattr -dr com.apple.quarantine "/Applications/Quick Create.app"`.
-Prefer not to? Build it yourself from source (below) — locally built apps don't get this warning.
+Needs macOS 14 (Sonoma) or later; Apple Silicon or Intel. The same command updates it later.
+The installer ([scripts/web_install.sh](scripts/web_install.sh)) downloads the latest release
+from this repository and puts the app in `/Applications`.
 
-Quick Create then lives in the menu bar (no Dock icon). The first time you use it from Finder,
-macOS asks whether Quick Create may control Finder — click **Allow**.
+<details>
+<summary>Prefer to download manually?</summary>
+
+Download `Quick-Create.zip` from [Releases](../../releases/latest), unzip, and move
+**Quick Create.app** to Applications. Because the app isn't notarized by Apple, the first open
+shows "can't verify": click **Done**, then **System Settings › Privacy & Security › Open Anyway**.
+</details>
 
 ## Using it
 
